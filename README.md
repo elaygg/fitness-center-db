@@ -3,6 +3,12 @@
 A relational database system designed to automate operational workflows for a sports facility network. It handles client memberships, trainer assignments, workout scheduling, room booking, and feedback collection.
 
 ---
+## Tech Stack
+
+* **Database Engine:** PostgreSQL
+* **Language & Logic:** SQL (DDL, DML), Relational Algebra
+* **Containerization:** Docker, Docker Compose
+* **Tooling:** JetBrains, DataGrip
 
 ## Schema & Architecture
 
