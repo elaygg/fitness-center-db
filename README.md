@@ -31,29 +31,9 @@ A relational database system designed to automate operational workflows for a sp
 
 ---
 
-## 🔍 Featured Query Example
+## Query Execution Preview (DataGrip)
 
-### Query D23: Finding Fitcenters Associated with Specific Trainers
-
-**Natural Query:** *Select fitcenters that have trainer 'Ivan Hrozný'*
-
-**SQL Implementation:**
-```sql
-SELECT DISTINCT nazev
-FROM FITCENTRUM
-NATURAL JOIN (
-    SELECT DISTINCT *
-    FROM TRENER
-    EXCEPT
-    SELECT DISTINCT *
-    FROM TRENER TRENER1
-    WHERE jmeno = 'Ivan Hrozný'
-) R1;
-```
-
-**Relational Algebra (RA):**
-
-`{fitcentrum * trener(jmeno = 'Ivan Hrozný')}[nazev]`
+![DataGrip Query Preview](docs/datagrip_preview.png)
 
 ## Repository Structure
 
@@ -68,7 +48,7 @@ NATURAL JOIN (
 └── README.md                    # Project documentation
 ```
 
-## How To Run
+## Quick Start (Docker)
 
 **1. Clone the repository:**
 ```bash
@@ -76,21 +56,15 @@ git clone https://github.com/elaygg/fitness-center-db.git
 cd fitness-center-db
 ```
 
-**2. Execute DDL (Create Tables):**
+**2. Start the Database:**
+```bash
+    docker compose up -d
+```
 
-Run ```scripts/01_create_tables.sql``` in your SQL environment (e.g., PostgreSQL / Oracle).
-
-**3. Execute DML (Insert Data):**
-
-Run ```scripts/02_insert_data.sql``` to populate test records.
-
-**4. Run Queries:**
-
-Execute scripts from ```scripts/03_queries.sql``` to test business logic scenarios.
-
-## License
-
-This repository is published for educational and portfolio presentation purposes.
+**3. Connect to PostgreSQL CLI inside container:**
+```bash
+docker exec -it fitness_center_db psql -U postgres -d fitness_db
+```
 
 
 
